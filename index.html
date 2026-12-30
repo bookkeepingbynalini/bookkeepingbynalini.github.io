@@ -264,6 +264,20 @@
   .page th { text-align: left; font-weight: 500; color: var(--gold-soft); border-bottom: 1px solid var(--gold-soft); padding: 0.25rem 0.2rem; }
   .page td { padding: 0.3rem 0.2rem; border-bottom: 1px solid #eee; vertical-align: top; }
 
+  .hero-fine { font-size: 0.88rem !important; margin: 1.4rem 0 0 !important; max-width: 440px; color: rgba(244,239,230,0.62) !important; line-height: 1.7 !important; }
+  .hero { background: linear-gradient(90deg, rgba(26,25,24,0.96) 0%, rgba(26,25,24,0.88) 36%, rgba(26,25,24,0.30) 68%, rgba(26,25,24,0.10) 100%), url('hero-kitchen-table.jpg') right center / cover no-repeat, var(--ink); }
+  .hero::before { display: none; }
+  .ask-band { background: var(--paper); padding: 3.5rem 5rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; border-bottom: 1px solid rgba(44,44,46,0.08); }
+  .ask-band .ask { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.25; color: var(--ink); letter-spacing: -0.01em; }
+  .ask-band .ask-sub { font-size: 0.85rem; color: #5c5a55; margin-bottom: 0.5rem; }
+  .ask-band ul { list-style: none; }
+  .ask-band li { padding: 0.5rem 0 0.5rem 1.6rem; position: relative; font-size: 1rem; color: var(--ink); border-top: 1px solid rgba(44,44,46,0.12); }
+  .ask-band li::before { content: '\2192'; position: absolute; left: 0; color: #a88a4e; }
+  .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 2.2rem; }
+  .problem-card { background: var(--cream); border-radius: 14px; padding: 1.6rem 1.6rem 1.4rem; border-top: 3px solid var(--gold-soft); }
+  .problem-quote { font-family: 'Playfair Display', serif; font-size: 1.15rem; line-height: 1.4; color: var(--charcoal); margin-bottom: 1.1rem; min-height: 3.2em; }
+  .problem-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #8a7444; margin-bottom: 0.3rem; }
+  .problem-fix { font-size: 0.93rem; color: var(--text-mid); line-height: 1.65; }
   .testimonials { padding: 4.5rem 5rem; }
   .cta-section { background: var(--ink); }
   .booking { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; background: white; border-radius: 16px; overflow: hidden; }
@@ -274,6 +288,9 @@
   @media (max-width: 900px) {
     .familiar { padding: 3.5rem 2rem; }
     .familiar-grid { grid-template-columns: 1fr 1fr; }
+    .problem-grid { grid-template-columns: 1fr 1fr; }
+    .hero { background: linear-gradient(rgba(26,25,24,0.84), rgba(26,25,24,0.90)), url('hero-kitchen-table.jpg') 62% center / cover no-repeat, var(--ink); }
+    .ask-band { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 1.5rem; }
     .report { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 2.5rem; }
     .pages { height: auto; display: grid; gap: 1.2rem; }
     .page, .page.p1, .page.p2, .page.p3 { position: static; transform: none; width: 100%; max-width: 420px; }
@@ -294,6 +311,8 @@
 
   @media (max-width: 600px) {
     .familiar-grid { grid-template-columns: 1fr; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .problem-quote { min-height: 0; }
     .services-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
     nav { padding: 0 1rem; }
@@ -308,7 +327,7 @@
 <nav>
   <div class="nav-logo">Bookkeeping <span>by Nalini</span></div>
   <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
+    <li><a href="#services">What I Fix</a></li>
     <li><a href="#pricing">Pricing</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#process">Process</a></li>
@@ -321,42 +340,70 @@
 <section class="hero">
   <div class="hero-text">
     <div class="hero-badge"><span class="dot"></span> QuickBooks Bookkeeping &middot; Based in Sparks, NV &middot; Fully remote</div>
-    <h1>Behind on your books? <em>Find out where they stand</em> before you commit.</h1>
-    <p>QuickBooks Online cleanups and monthly books for contractors in Reno, Sparks and Northern Nevada, and fully remote anywhere in the US. After a free call, you invite me to your QuickBooks file as your accountant. No passwords shared. Then you get a fixed price in writing, free. Nothing starts until you say yes.</p>
+    <h1>You run the jobs. <em>I keep the books.</em></h1>
+    <p>Behind, or just tired of doing them at night? I clean up contractor books in QuickBooks Online and keep them current every month, for contractors in Reno, Sparks and Northern Nevada, and fully remote anywhere in the US.</p>
     <div class="hero-actions">
-      <a href="https://calendly.com/bookkeepingbynalini/consultation" target="_blank" rel="noopener" class="btn-primary">Get a Free Quote</a>
-<p style="margin-top:0.75rem;font-size:0.9rem;">Want written findings too? <a href="https://buy.stripe.com/fZu8wIeg9e1fcoc9w908g00" rel="noopener">Start a Financial Health Review — $497</a></p>
-      <a href="#services" class="btn-ghost">Explore Services →</a>
+      <a href="#contact" class="btn-primary">Book a Free Call</a>
     </div>
+    <p class="hero-fine">After the call, you invite me to your QuickBooks file as your accountant. No passwords shared. You get a fixed price in writing, free. Nothing starts until you say yes.</p>
   </div>
-  <div class="hero-visual">
-    <div class="hero-card-stack">
-      <div class="tag-float"><span class="dot"></span> Fixed price in writing</div>
-      <div class="stat-card main">
-        <div class="label">Cleanup quote</div>
-        <div class="value">Free</div>
-        <div class="sub">No cost to you</div>
-      </div>
-      <div class="stat-card accent">
-        <div class="label">Want the findings too?</div>
-        <div class="value">$497</div>
-        <div class="sub">Financial Health Review, credited toward your cleanup if you book within 30 days</div>
-      </div>
-    </div>
+  <div class="hero-visual" role="img" aria-label="A kitchen table at night with a laptop, a pile of receipts, a coffee mug, truck keys and a hard hat"></div>
+</section>
+
+<!-- ONE QUESTION -->
+<section class="ask-band">
+  <div>
+    <div class="section-label">One question</div>
+    <h2 class="ask">How many evenings did your books take last month?</h2>
+  </div>
+  <div>
+    <div class="ask-sub">Time that could go to:</div>
+    <ul>
+      <li>Bidding the next job</li>
+      <li>Being on site</li>
+      <li>Dinner at home</li>
+      <li>A Sunday off</li>
+    </ul>
   </div>
 </section>
 
-<!-- SOUND FAMILIAR -->
-<section class="familiar">
+<!-- PROBLEMS -->
+<section id="services" class="familiar">
   <div class="section-label">Sound familiar?</div>
   <h2 class="section-title">You're good at the work.<br>The books are another story.</h2>
-  <div class="familiar-grid">
-    <div class="familiar-item">"I'm three months behind, and it keeps growing."</div>
-    <div class="familiar-item">"My CPA keeps asking for a file I can't hand over."</div>
-    <div class="familiar-item">"My loan statement says one balance. QuickBooks says another."</div>
-    <div class="familiar-item">"There's a balance in QuickBooks nobody can explain."</div>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <p class="problem-quote">"I'm months behind, and it keeps growing."</p>
+      <div class="problem-label">What I do</div>
+      <p class="problem-fix">I catch up every month you're behind and reconcile each account to its statement.</p>
+    </div>
+    <div class="problem-card">
+      <p class="problem-quote">"My CPA is asking for my books and I have nothing to send."</p>
+      <div class="problem-label">What I do</div>
+      <p class="problem-fix">I get your file reconciled and ready to hand to your CPA. Your CPA handles the taxes.</p>
+    </div>
+    <div class="problem-card">
+      <p class="problem-quote">"I do the books at night, after the job."</p>
+      <div class="problem-label">What I do</div>
+      <p class="problem-fix">I take over the monthly books, so that work comes off your plate.</p>
+    </div>
+    <div class="problem-card">
+      <p class="problem-quote">"QuickBooks says one thing. My statements say another."</p>
+      <div class="problem-label">What I do</div>
+      <p class="problem-fix">I find out why, fix it, and show you the before and after in writing.</p>
+    </div>
+    <div class="problem-card">
+      <p class="problem-quote">"My bookkeeper takes weeks to get back to me."</p>
+      <div class="problem-label">What I do</div>
+      <p class="problem-fix">You get your reports every month, and a bookkeeper you can reach.</p>
+    </div>
+    <div class="problem-card">
+      <p class="problem-quote">"I've done it myself for years. I'm not sure it's right."</p>
+      <div class="problem-label">What I do</div>
+      <p class="problem-fix">The Financial Health Review gives you a written report of what I found in your file.</p>
+    </div>
   </div>
-  <p class="familiar-close">That's the work I do every day. <a href="#contact">Tell me where your books stand &rarr;</a></p>
+  <p class="familiar-close">One of these yours? <a href="#contact">Book a free call and tell me where your books stand &rarr;</a></p>
 </section>
 
 <!-- WHAT YOU GET -->
@@ -436,41 +483,30 @@
   </div>
 </section>
 
-<!-- SERVICES -->
-<section id="services" class="section">
-  <div class="section-label">What I offer</div>
-  <h2 class="section-title">Services designed<br>for your peace of mind</h2>
-  <p class="section-sub">Whether you're a contractor, a tradesperson, or a growing small business, I offer remote, tailored bookkeeping that keeps your finances clear, accurate, and organized — across Reno, Sparks and Northern Nevada, and anywhere in the US.</p>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-icon icon-sage">🧹</div>
-      <h3>Full-Year Cleanup &amp; Catch-Up</h3>
-      <p>Behind on your books? I rebuild and reconcile a full year or more of neglected records until your numbers are accurate and organized.</p>
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="section-label">How it works</div>
+  <h2 class="section-title">From messy to managed,<br>and nothing starts until you say yes</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Free Call</h4>
+      <p>You tell me what's going on with your books. No pressure, no obligation.</p>
     </div>
-    <div class="service-card">
-      <div class="service-icon icon-gold">📒</div>
-      <h3>Monthly Bookkeeping</h3>
-      <p>Categorized transactions, reconciled accounts, and clean financial statements delivered every month, on time.</p>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Your Quote, Your Choice</h4>
+      <p><strong>Free quote:</strong> invite me to your QuickBooks file as your accountant (no passwords shared) and I'll send a fixed price in writing. <strong>Or the $497 Financial Health Review:</strong> a written report on what's wrong plus your fixed price, within five business days of receiving access.</p>
     </div>
-    <div class="service-card">
-      <div class="service-icon icon-sage">⚙️</div>
-      <h3>QuickBooks Online Setup</h3>
-      <p>Starting fresh? I set up QuickBooks Online the right way from day one — chart of accounts, bank connections, and workflows built for your business.</p>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>You Decide</h4>
+      <p>Nothing starts until you say yes. If you chose the review and book your cleanup within 30 days, the full $497 is credited toward it.</p>
     </div>
-    <div class="service-card">
-      <div class="service-icon icon-gold">📊</div>
-      <h3>Financial Reporting</h3>
-      <p>Profit &amp; loss, balance sheet, and cash flow reports that turn your numbers into decisions you can act on.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon icon-sage">💳</div>
-      <h3>Accounts Payable &amp; Receivable</h3>
-      <p>Stay on top of what you owe and what you're owed, so invoices and bills never slip through the cracks.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon icon-gold">🧾</div>
-      <h3>Tax-Season Support</h3>
-      <p>Organized, reconciled books and a clean handoff to your CPA — no last-minute April scramble.</p>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Clean &amp; Current</h4>
+      <p>I clean up the file, then keep it current every month, with a bookkeeper you can actually reach.</p>
     </div>
   </div>
 </section>
@@ -529,7 +565,7 @@
   <div class="about-visual">
     <div class="value-row"><div class="value-icon">✓</div><div><div class="value-title">QuickBooks Certified ProAdvisor</div><div class="value-desc">QuickBooks Online Levels 1 &amp; 2, plus QuickBooks Payroll &middot; 25+ years in financial services</div></div></div>
     <div class="value-row"><div class="value-icon">✓</div><div><div class="value-title">Fully remote &amp; paperless</div><div class="value-desc">Secure cloud-based workflow — no office visits needed</div></div></div>
-    <div class="value-row"><div class="value-icon">✓</div><div><div class="value-title">Always available when it matters</div><div class="value-desc">Responsive communication and clear next steps</div></div></div>
+    <div class="value-row"><div class="value-icon">✓</div><div><div class="value-title">A bookkeeper you can reach</div><div class="value-desc">Clear communication and clear next steps</div></div></div>
     <div class="value-row"><div class="value-icon">✓</div><div><div class="value-title">Confidential &amp; secure</div><div class="value-desc">Your financial data is handled with the utmost discretion</div></div></div>
     <div class="value-row"><div class="value-icon">✓</div><div><div class="value-title">Transparent monthly pricing</div><div class="value-desc">Quoted up front by volume — no hidden fees, no surprise invoices</div></div></div>
   </div>
@@ -544,34 +580,6 @@
     <div class="hero-actions" style="justify-content: center;">
       <a href="https://www.amazon.com/dp/B0H5G55PJK" target="_blank" rel="noopener" class="btn-primary">Get the Paperback</a>
       <a href="https://www.amazon.com/dp/B0H5DH4G6D" target="_blank" rel="noopener" class="btn-ghost">Read on Kindle &#8594;</a>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process" class="process">
-  <div class="section-label">How it works</div>
-  <h2 class="section-title">From messy to managed,<br>and nothing starts until you say yes</h2>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">01</div>
-      <h4>Free Call</h4>
-      <p>You tell me what's going on with your books. No pressure, no obligation.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <h4>Your Quote, Your Choice</h4>
-      <p><strong>Free quote:</strong> invite me to your QuickBooks file as your accountant (no passwords shared) and I'll send a fixed price in writing. <strong>Or the $497 Financial Health Review:</strong> a written report on what's wrong plus your fixed price, within five business days of receiving access.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <h4>You Decide</h4>
-      <p>Nothing starts until you say yes. If you chose the review and book your cleanup within 30 days, the full $497 is credited toward it.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">04</div>
-      <h4>Clean &amp; Current</h4>
-      <p>I clean up the file, then keep it current every month, with a bookkeeper you can actually reach.</p>
     </div>
   </div>
 </section>
@@ -597,11 +605,11 @@
   <div class="footer-col">
     <h4>Services</h4>
     <ul>
-      <li><a href="#services">Monthly Bookkeeping</a></li>
-      <li><a href="#services">Financial Reporting</a></li>
-      <li><a href="#services">Tax-Season Support</a></li>
+      <li><a href="#services">Cleanup &amp; Catch-Up</a></li>
+      <li><a href="#pricing">Monthly Bookkeeping</a></li>
+      <li><a href="#report">Sample Cleanup Report</a></li>
       <li><a href="1099-guide.html">1099 Guide for Contractors</a></li>
-      <li><a href="#services">QuickBooks Setup</a></li>
+      <li><a href="#pricing">QuickBooks Setup</a></li>
     </ul>
   </div>
   <div class="footer-col">
