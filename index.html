@@ -214,8 +214,69 @@
   .form-submit { width: 100%; margin-top: 0.5rem; background: var(--gold); color: var(--sage-dark); border: none; padding: 0.95rem 2rem; border-radius: 40px; font-size: 1rem; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: opacity 0.2s, transform 0.15s; }
   .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
 
+  /* REVAMP: dark hero, familiar strip, sample report, inline booking */
+  :root { --ink: #2c2c2e; --paper: #f4efe6; --gold-soft: #C5A66E; }
+  .hero { background: var(--ink); min-height: 86vh; }
+  .hero::before { background: rgba(197,166,110,0.10); opacity: 1; }
+  .hero h1 { color: var(--paper); }
+  .hero h1 em { color: var(--gold-soft); }
+  .hero p { color: rgba(244,239,230,0.80); }
+  .hero .hero-badge { background: rgba(197,166,110,0.16); color: var(--gold-soft); }
+  .hero .btn-primary { background: var(--gold-soft); color: var(--ink); }
+  .hero .btn-primary:hover { background: #d4b884; }
+  .hero .btn-ghost { color: var(--paper); border-color: rgba(244,239,230,0.6); }
+  .hero .btn-ghost:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
+  .hero p a { color: var(--gold-soft); }
+  .hero .stat-card.main { background: var(--paper); color: var(--ink); }
+  .hero .stat-card.accent { background: var(--gold-soft); }
+  .hero .stat-card.accent .label { color: var(--ink); }
+  .hero .stat-card.accent .sub { color: #3d3a33; }
+
+  .familiar { padding: 4.5rem 5rem; background: white; }
+  .familiar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 2rem; }
+  .familiar-item { background: var(--cream); border-left: 3px solid var(--gold-soft); border-radius: 0 12px 12px 0; padding: 1.3rem 1.4rem; font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.45; color: var(--charcoal); }
+  .familiar-close { margin-top: 2rem; font-size: 1rem; color: var(--text-mid); }
+  .familiar-close a { color: var(--sage); font-weight: 500; }
+
+  .report { padding: 6rem 5rem; background: var(--paper); display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4rem; align-items: center; overflow: hidden; }
+  .report-text ul { list-style: none; margin: 0 0 2rem; }
+  .report-text li { padding: 0.55rem 0 0.55rem 1.6rem; position: relative; font-size: 0.98rem; color: var(--text-mid); border-bottom: 1px solid rgba(44,44,46,0.08); }
+  .report-text li::before { content: '\2713'; position: absolute; left: 0; color: var(--gold-soft); font-weight: 700; }
+  .report-text .btn-primary { background: var(--ink); }
+  .report-text .btn-primary:hover { background: #000; }
+  .report-note { font-size: 0.8rem; color: var(--text-light); margin-top: 1.2rem; max-width: 420px; }
+  .pages { position: relative; height: 580px; }
+  .page { position: absolute; width: 330px; background: white; border-radius: 6px; box-shadow: 0 10px 40px rgba(44,44,46,0.16); padding: 1.5rem 1.5rem 1.3rem; font-size: 0.74rem; line-height: 1.5; color: #424242; }
+  .page.p1 { left: 0; top: 10px; transform: rotate(-3deg); z-index: 1; width: 290px; }
+  .page.p2 { left: 130px; top: 215px; transform: rotate(1deg); z-index: 3; width: 360px; }
+  .page.p3 { left: 330px; top: 0; transform: rotate(3deg); z-index: 2; width: 280px; }
+  .page .lh { font-family: 'Playfair Display', serif; letter-spacing: 0.14em; font-size: 0.72rem; color: #424242; }
+  .page .lh span { color: var(--gold-soft); font-style: italic; letter-spacing: 0; text-transform: none; }
+  .page .sample { float: right; font-size: 0.6rem; letter-spacing: 0.12em; color: var(--gold-soft); border: 1px solid var(--gold-soft); border-radius: 3px; padding: 0 0.35rem; }
+  .page h5 { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 500; margin: 0.9rem 0 0.5rem; color: #2c2c2e; }
+  .page hr { border: 0; border-top: 1px solid var(--gold-soft); margin: 0.6rem 0; }
+  .page .band { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.7rem 0; }
+  .page .band div { background: var(--paper); border-radius: 4px; padding: 0.5rem 0.6rem; }
+  .page .band b { display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #2c2c2e; }
+  .page ul { margin: 0 0 0 1rem; }
+  .page li { margin-bottom: 0.35rem; }
+  .page table { width: 100%; border-collapse: collapse; font-size: 0.68rem; }
+  .page th { text-align: left; font-weight: 500; color: var(--gold-soft); border-bottom: 1px solid var(--gold-soft); padding: 0.25rem 0.2rem; }
+  .page td { padding: 0.3rem 0.2rem; border-bottom: 1px solid #eee; vertical-align: top; }
+
+  .testimonials { padding: 4.5rem 5rem; }
+  .cta-section { background: var(--ink); }
+  .booking { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; background: white; border-radius: 16px; overflow: hidden; }
+  .cta-alt { margin-top: 1.5rem; font-size: 0.92rem; opacity: 0.9; position: relative; z-index: 1; }
+  .cta-alt a { color: var(--gold-soft); text-decoration: none; }
+
   /* RESPONSIVE */
   @media (max-width: 900px) {
+    .familiar { padding: 3.5rem 2rem; }
+    .familiar-grid { grid-template-columns: 1fr 1fr; }
+    .report { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 2.5rem; }
+    .pages { height: auto; display: grid; gap: 1.2rem; }
+    .page, .page.p1, .page.p2, .page.p3 { position: static; transform: none; width: 100%; max-width: 420px; }
     .hero { grid-template-columns: 1fr; padding: 3rem 2rem; min-height: auto; }
     .hero-visual { display: none; }
     .services-grid { grid-template-columns: 1fr 1fr; }
@@ -232,6 +293,7 @@
   }
 
   @media (max-width: 600px) {
+    .familiar-grid { grid-template-columns: 1fr; }
     .services-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
     nav { padding: 0 1rem; }
@@ -280,6 +342,96 @@
         <div class="value">$497</div>
         <div class="sub">Financial Health Review, credited toward your cleanup if you book within 30 days</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOUND FAMILIAR -->
+<section class="familiar">
+  <div class="section-label">Sound familiar?</div>
+  <h2 class="section-title">You're good at the work.<br>The books are another story.</h2>
+  <div class="familiar-grid">
+    <div class="familiar-item">"I'm three months behind, and it keeps growing."</div>
+    <div class="familiar-item">"My CPA keeps asking for a file I can't hand over."</div>
+    <div class="familiar-item">"Loan payments and cash advances are mixed in with my expenses."</div>
+    <div class="familiar-item">"There's a balance in QuickBooks nobody can explain."</div>
+  </div>
+  <p class="familiar-close">That's the work I do every day. <a href="#contact">Tell me where your books stand &rarr;</a></p>
+</section>
+
+<!-- WHAT YOU GET -->
+<section id="report" class="report">
+  <div class="report-text">
+    <div class="section-label">What you get</div>
+    <h2 class="section-title">A cleanup you can read,<br>not just trust</h2>
+    <p class="section-sub" style="margin-bottom:1.5rem;">Every cleanup ends with a written report in plain English, so you can see the work for yourself.</p>
+    <ul>
+      <li>What I found in your file, and what each finding meant</li>
+      <li>What I put right, account by account</li>
+      <li>Your balances before and now, with a reason on every line</li>
+      <li>What happens each month to keep the books current</li>
+    </ul>
+    <a href="#contact" class="btn-primary">Get a Free Quote</a>
+    <p class="report-note">The pages shown are a sample layout with made-up figures, not a real client's numbers. Your report is written from your own file.</p>
+  </div>
+  <div class="pages" aria-label="Sample cleanup report pages with illustrative figures">
+    <div class="page p1">
+      <span class="sample">SAMPLE</span>
+      <div class="lh">BOOKKEEPING <span>by Nalini</span></div>
+      <hr>
+      <h5>Your cleanup report</h5>
+      <p>Dear Owner,</p>
+      <p>Your books for the year are finished. Here is what I checked, what I found and what I put right.</p>
+      <div class="band">
+        <div><b>36</b>statements checked</div>
+        <div><b>1,240</b>transactions reviewed</div>
+        <div><b>3</b>accounts reconciled</div>
+        <div><b>12</b>months brought current</div>
+      </div>
+    </div>
+    <div class="page p2">
+      <span class="sample">SAMPLE</span>
+      <div class="lh">BOOKKEEPING <span>by Nalini</span></div>
+      <hr>
+      <h5>What I found</h5>
+      <ul>
+        <li>Loan payments were recorded as expenses, so the loan balance never went down in QuickBooks.</li>
+        <li>Two credit cards had not been reconciled since the year began.</li>
+        <li>Some customer deposits were recorded twice.</li>
+      </ul>
+      <h5>What I put right</h5>
+      <table>
+        <tr><th>Account</th><th>Before</th><th>Now</th><th>Why</th></tr>
+        <tr><td>Checking</td><td>$18,420</td><td>$11,975</td><td>Matches the bank statement</td></tr>
+        <tr><td>Equipment loan</td><td>$0</td><td>$24,310</td><td>Shows what is still owed</td></tr>
+        <tr><td>Credit card</td><td>-$3,100</td><td>$6,480</td><td>Reconciled to the statement</td></tr>
+      </table>
+    </div>
+    <div class="page p3">
+      <span class="sample">SAMPLE</span>
+      <div class="lh">BOOKKEEPING <span>by Nalini</span></div>
+      <hr>
+      <h5>What happens now</h5>
+      <ul>
+        <li>You send statements each month.</li>
+        <li>I reconcile every account.</li>
+        <li>You get your reports, with a note on anything unusual.</li>
+      </ul>
+      <h5>How we stay in touch</h5>
+      <p>Monthly, from me. Anytime, from you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">In a client's words</div>
+    <!-- To add a review: copy one .testimonial-card block below and edit the quote, name, business, and the two avatar initials. -->
+  <div class="testimonials-grid" style="grid-template-columns: 1fr; max-width: 620px; margin: 3rem auto 0;">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"I had been struggling to find my footing with my bookkeeping. Nalini and I were connected on Alignable and she did an amazing job cleaning up my books!! She knows what she is doing and her work is money well-spent!!"</p>
+      <div class="reviewer"><div class="reviewer-avatar">CM</div><div><div class="reviewer-name">Charles Muratore</div><div class="reviewer-biz">CM Home Improvement LLC &middot; via Alignable</div></div></div>
     </div>
   </div>
 </section>
@@ -424,30 +576,16 @@
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="testimonials">
-  <div class="section-label">Client love</div>
-  <h2 class="section-title">What clients say</h2>
-  <!-- To add a review: copy one .testimonial-card block below and edit the quote, name, business, and the two avatar initials. -->
-  <div class="testimonials-grid" style="grid-template-columns: 1fr; max-width: 620px; margin: 3rem auto 0;">
-    <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
-      <p>"I had been struggling to find my footing with my bookkeeping. Nalini and I were connected on Alignable and she did an amazing job cleaning up my books!! She knows what she is doing and her work is money well-spent!!"</p>
-      <div class="reviewer"><div class="reviewer-avatar">CM</div><div><div class="reviewer-name">Charles Muratore</div><div class="reviewer-biz">CM Home Improvement LLC &middot; via Alignable</div></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACT FORM -->
 <section id="contact" class="cta-section">
   <div class="section-label">Let's talk</div>
-  <h2>Ready to get your<br>books in order?</h2>
-  <p>Book a free consultation and I'll help you get your books in order — no pressure, no obligation.</p>
-  <div class="cta-actions">
-    <a href="https://calendly.com/bookkeepingbynalini/consultation" target="_blank" rel="noopener" class="btn-white">Book a Free Consultation</a>
-    <a href="tel:+17754146800" class="btn-outline-white">Call 775-414-6800</a>
+  <h2>Pick a time for<br>your free call</h2>
+  <p>Tell me where your books stand. No pressure, no obligation.</p>
+  <div class="booking">
+    <div class="calendly-inline-widget" data-url="https://calendly.com/bookkeepingbynalini/consultation?hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
   </div>
-  <p style="margin-top:1.5rem; font-size:0.9rem; opacity:0.85;"><a href="mailto:bookkeepingbynalini@gmail.com" style="color:var(--gold); text-decoration:none;">bookkeepingbynalini@gmail.com</a></p>
+  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <p class="cta-alt">Calendar not loading? <a href="https://calendly.com/bookkeepingbynalini/consultation" target="_blank" rel="noopener">Open the booking page</a> &middot; <a href="tel:+17754146800">775-414-6800</a> &middot; <a href="mailto:bookkeepingbynalini@gmail.com">bookkeepingbynalini@gmail.com</a></p>
 </section>
 
 <!-- FOOTER -->
